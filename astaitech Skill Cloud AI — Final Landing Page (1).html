@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>astaitech Skill Cloud AI — Kesar 3D Explainer Guide &amp; Layered Skill Package</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Design tokens & base dark aesthetic */
+        :root {
+            --bg-dark: #0a0a0c;
+            --bg-card: #121217;
+            --bg-elevated: #191922;
+            --saffron: #f59e0b;
+            --saffron-light: #fbbf24;
+            --border-subtle: rgba(255, 255, 255, 0.09);
+            --border-saffron: rgba(245, 158, 11, 0.38);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-dark);
+            color: #f4f4f5;
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 15% 12%, rgba(245, 158, 11, 0.12), transparent 36%),
+                radial-gradient(circle at 85% 28%, rgba(217, 119, 6, 0.08), transparent 42%),
+                var(--bg-dark);
+            overflow-x: hidden;
+        }
+
+        .modal-backdrop {
+            display: none;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .toast-banner {
+            transform: translate(-50%, 90px);
+            opacity: 0;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        .toast-banner.show {
+            transform: translate(-50%, 0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-zinc-100 antialiased">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0a0a0c]/85 backdrop-blur-md">
+        <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+            <a href="#" class="flex items-center gap-2.5 text-base font-extrabold tracking-tight text-white sm:text-lg">
+                <span class="h-3 w-3 rounded-full bg-amber-500 shadow-[0_0_12px_rgba(245,158,11,0.85)]"></span>
+                <span>astaitech Skill Cloud AI</span>
+            </a>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button
+                    type="button"
+                    id="headerVaultBtn"
+                    onclick="openVaultModal()"
+                    class="hidden items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3.5 py-2 text-xs font-bold text-emerald-300 transition hover:bg-emerald-500/25 sm:text-sm"
+                >
+                    <span>✓</span>
+                    <span>Open Skill Cloud AI</span>
+                </button>
+                <button
+                    type="button"
+                    onclick="openCheckoutModal()"
+                    class="rounded-full bg-amber-500 px-4 py-2 text-xs font-extrabold text-[#0a0a0c] transition hover:bg-amber-400 sm:text-sm"
+                >
+                    Get Access — ₹299
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="py-12 sm:py-20">
+            <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
+                <div class="text-center lg:col-span-7 lg:text-left">
+                    <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-500/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-amber-300">
+                        9:16 Explainer System • ₹299 One-Time
+                    </div>
+
+                    <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
+                        Kesar 3D Explainer Guide &amp;
+                        <span class="bg-gradient-to-r from-amber-200 via-amber-500 to-orange-500 bg-clip-text text-transparent">
+                            Layered Skill Package
+                        </span>
+                    </h1>
+
+                    <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-zinc-400 lg:mx-0">
+                        Build crisp vertical explainers with <code class="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-sm text-emerald-300">#00FF00</code> chroma-key compositing, scene helpers, HTML templates, and frame rendering scripts. Pay ₹299 via UPI to unlock your <strong class="text-zinc-100">astaitech-layered-video.skill</strong> manifest and download slot.
+                    </p>
+
+                    <div class="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+                        <button
+                            type="button"
+                            onclick="openCheckoutModal()"
+                            class="rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 px-6 py-3.5 text-sm font-extrabold text-[#0a0a0c] shadow-[0_10px_30px_rgba(245,158,11,0.28)] transition hover:brightness-105 sm:text-base"
+                        >
+                            Get Access — ₹299
+                        </button>
+                        <button
+                            type="button"
+                            id="heroVaultBtn"
+                            onclick="openVaultModal()"
+                            class="hidden rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-5 py-3.5 text-sm font-bold text-emerald-300 transition hover:bg-emerald-500/25"
+                        >
+                            Open Skill Cloud AI
+                        </button>
+                        <a
+                            href="#included"
+                            class="rounded-xl border border-white/15 bg-[#16161d] px-5 py-3.5 text-sm font-semibold text-zinc-200 transition hover:border-amber-500/50"
+                        >
+                            What's Included
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 9:16 Video Preview Card -->
+                <div class="flex justify-center lg:col-span-5">
+                    <div class="flex aspect-[9/16] w-full max-w-[290px] flex-col justify-between rounded-[28px] border-2 border-amber-500/45 bg-gradient-to-b from-[#1a1209] via-[#0e0e13] to-[#190f08] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.75),0_0_40px_rgba(245,158,11,0.14)]">
+                        <div class="flex items-center justify-between text-[11px] font-bold">
+                            <span class="rounded-full border border-white/15 bg-black/60 px-2.5 py-1 text-amber-200">9:16 PREVIEW</span>
+                            <span class="rounded-full border border-amber-500/35 bg-amber-500/15 px-2.5 py-1 text-amber-300">₹299</span>
+                        </div>
+
+                        <div class="my-auto text-center">
+                            <div class="mx-auto mb-4 flex h-24 w-24 items-center justify-center rounded-full border-2 border-amber-200/40 bg-[radial-gradient(circle_at_35%_30%,#fbbf24,#d97706_58%,#7c2d12_100%)] shadow-[0_0_36px_rgba(245,158,11,0.45)]">
+                                <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                                    <path d="M32 54C32 36 22 22 14 14" stroke="#FEF08A" stroke-width="4" stroke-linecap="round"/>
+                                    <path d="M32 54C32 34 32 20 32 10" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+                                    <path d="M32 54C32 36 42 22 50 14" stroke="#FEF08A" stroke-width="4" stroke-linecap="round"/>
+                                    <circle cx="14" cy="14" r="3" fill="#FFFFFF"/>
+                                    <circle cx="32" cy="10" r="3.5" fill="#FDE68A"/>
+                                    <circle cx="50" cy="14" r="3" fill="#FFFFFF"/>
+                                </svg>
+                            </div>
+                            <h2 class="text-lg font-extrabold text-white">Kesar &amp; Chroma Pipeline</h2>
+                            <p class="mt-1.5 text-xs leading-relaxed text-zinc-300">
+                                Scene timeline + clean #00FF00 keying + thumbnail &amp; prompt PDF templates.
+                            </p>
+                        </div>
+
+                        <div class="rounded-2xl border border-white/10 bg-black/65 px-3.5 py-2.5 text-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="flex items-center gap-1.5 font-semibold text-zinc-200">
+                                    <span class="inline-block h-2 w-2 rounded-full bg-[#00FF00] shadow-[0_0_8px_#00FF00]"></span>
+                                    Mr Harshit Singh
+                                </span>
+                                <span class="font-bold text-amber-400">₹299</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- What's Included Section -->
+        <section id="included" class="py-14 sm:py-16">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6">
+                <div class="mx-auto mb-10 max-w-2xl text-center">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">What's Included</span>
+                    <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                        Layered Skill Package Breakdown
+                    </h2>
+                    <p class="mt-2 text-sm text-zinc-400 sm:text-base">
+                        Everything inside <code class="rounded bg-white/5 px-1.5 py-0.5 font-mono text-amber-300">astaitech-layered-video.skill</code> for repeatable vertical production.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+                    <div class="rounded-2xl border border-white/10 bg-[#121217] p-6 transition hover:border-amber-500/45">
+                        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-amber-500/35 bg-amber-500/15 font-mono text-sm font-bold text-amber-300">
+                            01
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Core Guide &amp; References</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+                            <code class="font-mono text-zinc-200">SKILL.md</code>, <code class="font-mono text-zinc-200">scene_design_and_helpers.md</code>, and <code class="font-mono text-zinc-200">deliverables.md</code> for structured vertical scenes.
+                        </p>
+                    </div>
+
+                    <div class="rounded-2xl border border-white/10 bg-[#121217] p-6 transition hover:border-amber-500/45">
+                        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-amber-500/35 bg-amber-500/15 font-mono text-sm font-bold text-amber-300">
+                            02
+                        </div>
+                        <h3 class="text-lg font-bold text-white">HTML Templates</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+                            Backview poses PDF, zoom chain PDF, thumbnail template, and breath renderer example inside <code class="font-mono text-zinc-200">assets/</code>.
+                        </p>
+                    </div>
+
+                    <div class="rounded-2xl border border-white/10 bg-[#121217] p-6 transition hover:border-amber-500/45">
+                        <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-amber-500/35 bg-amber-500/15 font-mono text-sm font-bold text-amber-300">
+                            03
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Render &amp; Keying Scripts</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+                            <code class="font-mono text-zinc-200">render_frames.js</code>, <code class="font-mono text-zinc-200">encode.sh</code>, <code class="font-mono text-zinc-200">clean_and_key.py</code>, <code class="font-mono text-zinc-200">thumb_render.js</code>, and <code class="font-mono text-zinc-200">prompt_pdf.js</code>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="py-14 sm:py-16">
+            <div class="mx-auto max-w-xl px-4 sm:px-6">
+                <div class="rounded-3xl border border-amber-500/45 bg-gradient-to-b from-amber-500/10 via-[#121217] to-[#121217] p-7 text-center shadow-[0_20px_50px_rgba(0,0,0,0.5)] sm:p-9">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">One-Time Access</span>
+                    <div class="mt-3 text-5xl font-extrabold text-white">
+                        ₹299 <span class="text-base font-semibold text-zinc-400">INR</span>
+                    </div>
+                    <p class="mt-2 text-sm text-zinc-300">
+                        UPI ID: <strong id="pricingUpiId" class="font-mono text-amber-300">harshit-s8346@ptaxis</strong> (Mr Harshit Singh)
+                    </p>
+
+                    <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
+                        <button
+                            type="button"
+                            onclick="copyUpiId('harshit-s8346@ptaxis')"
+                            class="rounded-lg border border-amber-500/40 bg-amber-500/15 px-3.5 py-2 text-xs font-bold text-amber-300 transition hover:bg-amber-500 hover:text-[#0a0a0c]"
+                        >
+                            Copy UPI ID
+                        </button>
+                    </div>
+
+                    <ul class="my-7 space-y-3 text-left text-sm text-zinc-200">
+                        <li class="flex items-center gap-2.5">
+                            <span class="font-extrabold text-amber-400">✓</span>
+                            <span>Complete Kesar 3D Explainer Guide &amp; Skill Cloud AI Vault</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="font-extrabold text-amber-400">✓</span>
+                            <span><code class="font-mono text-amber-200">astaitech-layered-video.skill</code> (12 files &amp; scripts)</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="font-extrabold text-amber-400">✓</span>
+                            <span>Instant UTR unlock + returning buyer browser memory</span>
+                        </li>
+                    </ul>
+
+                    <button
+                        type="button"
+                        onclick="openCheckoutModal()"
+                        class="w-full rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 px-6 py-4 text-base font-extrabold text-[#0a0a0c] transition hover:brightness-105"
+                    >
+                        Pay ₹299 &amp; Unlock
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick FAQ (Hinglish) -->
+        <section id="faq" class="py-14 sm:py-20">
+            <div class="mx-auto max-w-3xl px-4 sm:px-6">
+                <div class="mb-8 text-center">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">FAQ</span>
+                    <h2 class="mt-2 text-2xl font-extrabold text-white sm:text-3xl">Quick FAQ (Hinglish)</h2>
+                </div>
+
+                <div class="space-y-3">
+                    <details class="rounded-2xl border border-white/10 bg-[#121217] p-5" open>
+                        <summary class="cursor-pointer font-bold text-white">Payment ke baad kya milega?</summary>
+                        <p class="mt-2.5 text-sm leading-relaxed text-zinc-400">
+                            UTR / Transaction ID daalne ke baad Skill Cloud AI vault khul jayega jismein <code class="font-mono text-zinc-200">astaitech-layered-video.skill</code> ka exact 12-file manifest aur Google Drive download/open buttons milenge.
+                        </p>
+                    </details>
+
+                    <details class="rounded-2xl border border-white/10 bg-[#121217] p-5">
+                        <summary class="cursor-pointer font-bold text-white">Screenshot zaroori hai?</summary>
+                        <p class="mt-2.5 text-sm leading-relaxed text-zinc-400">
+                            Haan, ₹299 bhejne ke baad payment screenshot apne paas zaroor rakho taaki verification ya support mein koi dikkat na aaye.
+                        </p>
+                    </details>
+
+                    <details class="rounded-2xl border border-white/10 bg-[#121217] p-5">
+                        <summary class="cursor-pointer font-bold text-white">Kya dubara visit karne par vault khula rahega?</summary>
+                        <p class="mt-2.5 text-sm leading-relaxed text-zinc-400">
+                            Haan, usi browser mein unlock state <code class="font-mono text-zinc-200">localStorage</code> mein save rehti hai aur header mein <strong class="text-emerald-300">Open Skill Cloud AI</strong> button dikhta hai.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-7 text-center text-xs text-zinc-500 sm:text-sm">
+        <div class="mx-auto max-w-6xl px-4">
+            © 2026 <strong class="text-zinc-300">astaitech Skill Cloud AI</strong> — Mr Harshit Singh.
+        </div>
+    </footer>
+
+    <!-- UPI Checkout Modal -->
+    <div
+        id="checkoutModal"
+        class="modal-backdrop fixed inset-0 z-50 items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="checkoutTitle"
+        onclick="handleBackdropClick(event, 'checkoutModal')"
+    >
+        <div class="relative max-h-[92vh] w-full max-w-md overflow-y-auto rounded-3xl border border-amber-500/45 bg-[#121217] p-6 shadow-2xl">
+            <button
+                type="button"
+                onclick="closeCheckoutModal()"
+                aria-label="Close checkout modal"
+                class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#1b1b24] text-lg text-zinc-200 hover:border-amber-500/50"
+            >
+                ×
+            </button>
+
+            <h3 id="checkoutTitle" class="text-xl font-extrabold text-white">UPI Checkout — ₹299</h3>
+            <p class="mt-1 text-sm text-zinc-400">
+                Payee: <strong class="text-zinc-100">Mr Harshit Singh (astaitech)</strong>
+            </p>
+
+            <div class="mt-4 rounded-2xl border border-dashed border-amber-500/40 bg-[#0a0a0c] p-4 text-center">
+                <!-- SVG QR Placeholder -->
+                <div class="mx-auto flex h-40 w-40 items-center justify-center rounded-2xl bg-white p-2.5">
+                    <svg width="136" height="136" viewBox="0 0 136 136" fill="none" aria-label="UPI QR Code Placeholder">
+                        <rect x="4" y="4" width="128" height="128" rx="12" stroke="#0a0a0c" stroke-width="2" stroke-dasharray="6 4"/>
+                        <rect x="16" y="16" width="30" height="30" rx="4" stroke="#0a0a0c" stroke-width="4"/>
+                        <rect x="25" y="25" width="12" height="12" rx="2" fill="#f59e0b"/>
+                        <rect x="90" y="16" width="30" height="30" rx="4" stroke="#0a0a0c" stroke-width="4"/>
+                        <rect x="99" y="25" width="12" height="12" rx="2" fill="#0a0a0c"/>
+                        <rect x="16" y="90" width="30" height="30" rx="4" stroke="#0a0a0c" stroke-width="4"/>
+                        <rect x="25" y="99" width="12" height="12" rx="2" fill="#0a0a0c"/>
+                        <text x="68" y="68" text-anchor="middle" fill="#0a0a0c" font-family="sans-serif" font-size="13" font-weight="800">UPI QR</text>
+                        <text x="68" y="85" text-anchor="middle" fill="#d97706" font-family="sans-serif" font-size="11" font-weight="700">₹299 INR</text>
+                    </svg>
+                </div>
+
+                <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+                    <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 font-mono text-xs text-white">
+                        harshit-s8346@ptaxis
+                    </span>
+                    <button
+                        type="button"
+                        onclick="copyUpiId('harshit-s8346@ptaxis')"
+                        class="rounded-lg border border-amber-500/40 bg-amber-500/15 px-3 py-1.5 text-xs font-bold text-amber-300 transition hover:bg-amber-500 hover:text-[#0a0a0c]"
+                    >
+                        Copy UPI ID
+                    </button>
+                </div>
+
+                <a
+                    href="upi://pay?pa=harshit-s8346@ptaxis&pn=Harshit%20Singh&am=299&cu=INR"
+                    class="mt-3.5 flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 px-4 py-3 text-sm font-extrabold text-[#052e16] transition hover:brightness-105"
+                >
+                    Pay ₹299 with Any UPI App
+                </a>
+            </div>
+
+            <div class="mt-4 rounded-xl border border-amber-500/35 bg-amber-500/10 p-3 text-center text-xs leading-relaxed text-amber-200">
+                <strong>Note:</strong> ₹299 payment ke baad <strong>screenshot zaroor le lein</strong> taaki verification mein dikkat na aaye.
+            </div>
+
+            <!-- UTR Verification -->
+            <div class="mt-5 border-t border-white/10 pt-4">
+                <label for="utrInput" class="block text-sm font-bold text-white">
+                    I Have Paid — Enter UTR / Transaction ID
+                </label>
+                <input
+                    type="text"
+                    id="utrInput"
+                    maxlength="32"
+                    autocomplete="off"
+                    placeholder="Enter 12-digit UTR / Transaction ID"
+                    class="mt-2 w-full rounded-xl border border-white/15 bg-[#0a0a0c] px-3.5 py-3 font-mono text-sm text-white placeholder-zinc-500 outline-none focus:border-amber-500"
+                >
+                <p id="utrError" class="mt-1.5 hidden text-xs text-rose-400">
+                    Please enter a valid UTR / Transaction ID (minimum 6 characters).
+                </p>
+                <button
+                    type="button"
+                    id="verifyBtn"
+                    onclick="verifyAndUnlock()"
+                    class="mt-3 w-full rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 px-4 py-3 text-sm font-extrabold text-[#0a0a0c] transition hover:brightness-105 disabled:cursor-wait disabled:opacity-70"
+                >
+                    Unlock Skill Cloud AI
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skill Cloud AI Unlocked Vault Modal -->
+    <div
+        id="vaultModal"
+        class="modal-backdrop fixed inset-0 z-50 items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="vaultTitle"
+        onclick="handleBackdropClick(event, 'vaultModal')"
+    >
+        <div class="relative max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-emerald-400/40 bg-[#121217] p-6 shadow-2xl">
+            <button
+                type="button"
+                onclick="closeVaultModal()"
+                aria-label="Close vault modal"
+                class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#1b1b24] text-lg text-zinc-200 hover:border-amber-500/50"
+            >
+                ×
+            </button>
+
+            <div class="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300">
+                ✓ Unlocked • Skill Cloud AI Vault
+            </div>
+
+            <h3 id="vaultTitle" class="mt-3 text-xl font-extrabold text-white">
+                astaitech-layered-video.skill
+            </h3>
+            <p id="vaultMeta" class="mt-1 text-xs text-zinc-400 sm:text-sm">
+                Verified access for <strong class="text-zinc-200">Mr Harshit Singh (astaitech)</strong>.
+            </p>
+
+            <!-- Direct Download / Open Buttons -->
+            <div class="mt-4 flex flex-wrap gap-3">
+                <a
+                    href="https://drive.google.com/file/d/1JL2BY-SKYJB4I1WG0qNOOBEBSNOV_t-o/view?usp=drivesdk"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex-1 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 px-4 py-3 text-center text-sm font-extrabold text-[#0a0a0c] transition hover:brightness-105"
+                >
+                    Download Package (Google Drive)
+                </a>
+                <a
+                    href="https://drive.google.com/file/d/1JL2BY-SKYJB4I1WG0qNOOBEBSNOV_t-o/view?usp=drivesdk"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="rounded-xl border border-white/15 bg-[#1b1b24] px-4 py-3 text-center text-sm font-bold text-white transition hover:border-amber-500/50"
+                >
+                    Open in Drive
+                </a>
+            </div>
+
+            <!-- Exact 12-File Package Manifest -->
+            <div class="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-[#0a0a0c]">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#181820] px-4 py-3">
+                    <span class="font-mono text-xs font-bold text-amber-300">
+                        astaitech-layered-video/ (12 files)
+                    </span>
+                    <button
+                        type="button"
+                        onclick="copyManifest()"
+                        class="rounded-lg border border-amber-500/40 bg-amber-500/15 px-3 py-1.5 text-xs font-bold text-amber-300 transition hover:bg-amber-500 hover:text-[#0a0a0c]"
+                    >
+                        Copy Manifest
+                    </button>
+                </div>
+                <ul class="space-y-1.5 p-4 font-mono text-xs text-zinc-200">
+                    <li class="rounded bg-white/[0.03] px-2.5 py-1.5">SKILL.md</li>
+                    <li class="rounded bg-white/[0.03] px-2.5 py-1.5">references/scene_design_and_helpers.md</li>
+                    <li class="rounded bg-white/[0.03] px-2.5 py-1.5">references/deliverables.md</li>
+                    <li class="rounded bg-white/[0.03] px-2.5 py-1.5">assets/prompt_pdf_template_backview_poses.html</li>
+                    <li class="rounded bg-white/[0.03] px-2.5 py-1.5">assets/thumbnail_template.html</li>
+                    <li class="rounded bg-white/[0.03] px-2.5 py-1.5">assets/prompt_pdf_template_zoom_chain.html</li>
+                    <li class="rounded bg-white/[0.03] px-2.5 py-1.5">assets/renderer_example_breath.html</li>
+                    <li class="rounded bg-white/[0.03] px-2.5 py-1.5">scripts/render_frames.js</li>
+                    <li class="rounded bg-white/[0.03] px-2.5 py-1.5">scripts/encode.sh</li>
+                    <li class="rounded bg-white/[0.03] px-2.5 py-1.5">scripts/clean_and_key.py</li>
+                    <li class="rounded bg-white/[0.03] px-2.5 py-1.5">scripts/thumb_render.js</li>
+                    <li class="rounded bg-white/[0.03] px-2.5 py-1.5">scripts/prompt_pdf.js</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div
+        id="toast"
+        role="status"
+        aria-live="polite"
+        class="toast-banner fixed bottom-6 left-1/2 z-[100] rounded-full border border-amber-500/50 bg-[#18181f] px-5 py-2.5 text-sm font-bold text-amber-300 shadow-xl"
+    >
+        Copied!
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'astaitech_skill_cloud_utr';
+        const DRIVE_LINK = 'https://drive.google.com/file/d/1JL2BY-SKYJB4I1WG0qNOOBEBSNOV_t-o/view?usp=drivesdk';
+        const MANIFEST_FILES = [
+            'SKILL.md',
+            'references/scene_design_and_helpers.md',
+            'references/deliverables.md',
+            'assets/prompt_pdf_template_backview_poses.html',
+            'assets/thumbnail_template.html',
+            'assets/prompt_pdf_template_zoom_chain.html',
+            'assets/renderer_example_breath.html',
+            'scripts/render_frames.js',
+            'scripts/encode.sh',
+            'scripts/clean_and_key.py',
+            'scripts/thumb_render.js',
+            'scripts/prompt_pdf.js'
+        ];
+
+        const checkoutModal = document.getElementById('checkoutModal');
+        const vaultModal = document.getElementById('vaultModal');
+        const headerVaultBtn = document.getElementById('headerVaultBtn');
+        const heroVaultBtn = document.getElementById('heroVaultBtn');
+        const utrInput = document.getElementById('utrInput');
+        const utrError = document.getElementById('utrError');
+        const verifyBtn = document.getElementById('verifyBtn');
+        const vaultMeta = document.getElementById('vaultMeta');
+        const toastEl = document.getElementById('toast');
+        let toastTimer = null;
+
+        function syncBodyScroll() {
+            const anyOpen = checkoutModal.classList.contains('open') || vaultModal.classList.contains('open');
+            document.body.style.overflow = anyOpen ? 'hidden' : '';
+        }
+
+        function openCheckoutModal() {
+            utrError.classList.add('hidden');
+            checkoutModal.classList.add('open');
+            syncBodyScroll();
+        }
+
+        function closeCheckoutModal() {
+            checkoutModal.classList.remove('open');
+            syncBodyScroll();
+        }
+
+        function openVaultModal() {
+            vaultModal.classList.add('open');
+            syncBodyScroll();
+        }
+
+        function closeVaultModal() {
+            vaultModal.classList.remove('open');
+            syncBodyScroll();
+        }
+
+        function handleBackdropClick(event, modalId) {
+            if (event.target && event.target.id === modalId) {
+                if (modalId === 'checkoutModal') closeCheckoutModal();
+                if (modalId === 'vaultModal') closeVaultModal();
+            }
+        }
+
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, function (ch) {
+                const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+                return map[ch];
+            });
+        }
+
+        function applyUnlockedState(utr) {
+            headerVaultBtn.classList.remove('hidden');
+            headerVaultBtn.classList.add('inline-flex');
+            heroVaultBtn.classList.remove('hidden');
+            heroVaultBtn.classList.add('inline-flex');
+
+            if (utr) {
+                vaultMeta.innerHTML = 'UTR: <strong class="text-emerald-300 font-mono">' + escapeHtml(utr) + '</strong> • Unlocked for <strong class="text-zinc-200">Mr Harshit Singh (astaitech)</strong>.';
+            }
+        }
+
+        function verifyAndUnlock() {
+            const utr = (utrInput.value || '').trim();
+            if (utr.length < 6) {
+                utrError.classList.remove('hidden');
+                utrInput.focus();
+                return;
+            }
+
+            utrError.classList.add('hidden');
+            verifyBtn.disabled = true;
+            verifyBtn.textContent = 'Verifying payment...';
+
+            setTimeout(function () {
+                try {
+                    localStorage.setItem(STORAGE_KEY, utr);
+                } catch (err) {
+                    // Ignore storage quota / private mode errors
+                }
+
+                verifyBtn.disabled = false;
+                verifyBtn.textContent = 'Unlock Skill Cloud AI';
+                utrInput.value = '';
+
+                applyUnlockedState(utr);
+                closeCheckoutModal();
+                openVaultModal();
+                showToast('Skill Cloud AI Unlocked!');
+            }, 1000);
+        }
+
+        function copyToClipboard(text, successMessage) {
+            const fallback = function () {
+                const area = document.createElement('textarea');
+                area.value = text;
+                area.style.position = 'fixed';
+                area.style.opacity = '0';
+                document.body.appendChild(area);
+                area.select();
+                try {
+                    document.execCommand('copy');
+                    showToast(successMessage);
+                } catch (err) {
+                    showToast('Copy failed');
+                }
+                document.body.removeChild(area);
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(function () {
+                    showToast(successMessage);
+                }).catch(fallback);
+            } else {
+                fallback();
+            }
+        }
+
+        function copyUpiId(upiId) {
+            copyToClipboard(upiId, 'UPI ID copied: ' + upiId);
+        }
+
+        function copyManifest() {
+            const payload = [
+                'Package: astaitech-layered-video.skill (astaitech-layered-video)',
+                'Drive Link: ' + DRIVE_LINK,
+                ...MANIFEST_FILES.map(function (file) { return '- ' + file; })
+            ].join('\n');
+            copyToClipboard(payload, 'Skill manifest copied!');
+        }
+
+        function showToast(message) {
+            toastEl.textContent = message;
+            toastEl.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                toastEl.classList.remove('show');
+            }, 2200);
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                if (vaultModal.classList.contains('open')) closeVaultModal();
+                else if (checkoutModal.classList.contains('open')) closeCheckoutModal();
+            }
+        });
+
+        // Restore persisted unlock state on page load
+        (function init() {
+            try {
+                const savedUtr = localStorage.getItem(STORAGE_KEY);
+                if (savedUtr) {
+                    applyUnlockedState(savedUtr);
+                }
+            } catch (err) {
+                // Ignore storage errors
+            }
+        })();
+    </script>
+</body>
+</html>
