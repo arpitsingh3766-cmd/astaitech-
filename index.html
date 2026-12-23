@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>astaitech — Kesar 3D Explainer Guide &amp; Skill Cloud AI</title>
+  <style>
+    :root {
+      --bg: #0a0a0c;
+      --card: #131318;
+      --card-2: #191921;
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --accent: #f59e0b;
+      --green: #22c55e;
+      --border: rgba(255,255,255,0.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, rgba(245,158,11,0.14), transparent 45%), var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 24px 18px 72px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 20px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .brand { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.4px; }
+    .brand span { color: var(--accent); }
+    .btn {
+      border: 0; border-radius: 10px; padding: 11px 16px; font-weight: 700; cursor: pointer;
+      font-size: 0.95rem; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-primary { background: var(--accent); color: #0a0a0c; }
+    .btn-ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-green { background: var(--green); color: #06210f; }
+    .hero {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center;
+      padding: 36px 0;
+    }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.12; margin: 10px 0 14px; }
+    .badge {
+      display: inline-block; padding: 5px 11px; border-radius: 999px;
+      background: rgba(245,158,11,0.16); color: #fbbf24; font-size: 0.82rem; font-weight: 700;
+    }
+    .muted { color: var(--muted); }
+    .preview-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; }
+    .reel {
+      aspect-ratio: 9 / 16; max-height: 430px; width: 100%; border-radius: 14px;
+      background: linear-gradient(165deg, #2b1603, #0e0e13 60%, #1d1206);
+      border: 1px solid rgba(245,158,11,0.35); display: flex; flex-direction: column;
+      justify-content: space-between; padding: 18px; margin: 0 auto;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+    .price-box {
+      margin-top: 28px; background: linear-gradient(145deg, #1b140b, #121217);
+      border: 1px solid rgba(245,158,11,0.45); border-radius: 20px; padding: 24px;
+      display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;
+    }
+    .price { font-size: 2.2rem; font-weight: 900; color: #fbbf24; }
+    pre {
+      background: #0d0d11; border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; overflow-x: auto; font-size: 0.84rem; color: #e4e4e7; white-space: pre-wrap;
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px;
+    }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    input {
+      flex: 1; min-width: 180px; padding: 11px 13px; border-radius: 10px;
+      border: 1px solid var(--border); background: #0c0c10; color: var(--text); font-size: 0.95rem;
+    }
+    .qr-box {
+      background: #fff; color: #0a0a0c; border-radius: 14px; padding: 14px;
+      text-align: center; margin: 14px 0;
+    }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #18181b; color: #fff; border: 1px solid rgba(245,158,11,0.5);
+      padding: 10px 16px; border-radius: 999px; font-size: 0.88rem; display: none; z-index: 100;
+    }
+    .toast.show { display: block; }
+    .pill { font-size: 0.78rem; padding: 4px 9px; border-radius: 999px; background: rgba(34,197,94,0.16); color: #4ade80; font-weight: 700; }
+    .slot { border: 1px dashed rgba(245,158,11,0.55); border-radius: 12px; padding: 12px; background: rgba(245,158,11,0.06); margin: 12px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">astaitech <span>Skill Cloud AI</span></div>
+      <div class="row">
+        <button id="returningVaultBtn" class="btn btn-green" style="display:none;" onclick="openVault()">Open Skill Cloud AI</button>
+        <button class="btn btn-primary" onclick="openCheckout()">Get Access — ₹299</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="badge">9:16 Explainer System • ₹299 One-Time</span>
+        <h1>Kesar 3D Explainer Guide &amp; Layered Skill Package</h1>
+        <p class="muted">
+          Build crisp vertical explainers with #00FF00 chroma-key compositing, scene helpers, HTML templates, and frame rendering scripts. Pay ₹299 via UPI to unlock your <strong>astaitech-layered-video.skill</strong> manifest and download slot.
+        </p>
+        <div class="row" style="margin-top:18px;">
+          <button class="btn btn-primary" onclick="openCheckout()">Unlock Skill Cloud AI (₹299)</button>
+          <a class="btn btn-ghost" href="#contents">What's Included</a>
+        </div>
+      </div>
+      <div class="preview-card">
+        <div class="reel">
+          <span class="pill">9:16 Preview</span>
+          <div>
+            <div style="font-size:1.25rem;font-weight:800;color:#fbbf24;">Kesar &amp; Chroma Pipeline</div>
+            <p class="muted" style="margin:6px 0 0;font-size:0.9rem;">Scene timeline + clean keying + thumbnail &amp; prompt PDF templates.</p>
+          </div>
+          <div class="muted" style="font-size:0.8rem;">Payee: Mr Harshit Singh • ₹299</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contents">
+      <h2>What's Included</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Core Guide &amp; References</h3>
+          <p class="muted">SKILL.md, scene_design_and_helpers.md, and deliverables.md for structured vertical scenes.</p>
+        </div>
+        <div class="card">
+          <h3>HTML Templates</h3>
+          <p class="muted">Backview poses PDF, zoom chain PDF, thumbnail template, and breath renderer example.</p>
+        </div>
+        <div class="card">
+          <h3>Render &amp; Keying Scripts</h3>
+          <p class="muted">render_frames.js, encode.sh, clean_and_key.py, thumb_render.js, and prompt_pdf.js.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="price-box">
+      <div>
+        <div class="muted">One-Time Access</div>
+        <div class="price">₹299 INR</div>
+        <div class="muted">UPI: <strong>harshit-s8346@ptaxis</strong> (Mr Harshit Singh)</div>
+      </div>
+      <button class="btn btn-primary" onclick="openCheckout()">Pay ₹299 &amp; Unlock</button>
+    </div>
+
+    <section style="margin-top:28px;">
+      <h2>Quick FAQ (Hinglish)</h2>
+      <div class="card" style="margin-top:12px;">
+        <p><strong>Payment ke baad kya milega?</strong> UTR / Transaction ID daalne ke baad Skill Cloud AI vault khul jayega jismein package manifest aur download link slot hai.</p>
+        <p style="margin-bottom:0;"><strong>Screenshot zaroori hai?</strong> H
+          
